@@ -33,6 +33,11 @@ on:
         description: "If set, this is a prerelease"
         required: false
         default: false
+      enforce-module-api-check:
+        type: boolean
+        description: "If set, enforce the minimum module-api (@companion-module/base or @companion-surface/base) version check"
+        required: false
+        default: false
 
 jobs:
   build:
@@ -52,6 +57,7 @@ jobs:
       upload-artifact: true
       prerelease: ${{ !!inputs.prerelease }}
       is-developer-portal: true
+      skip-module-api-check: ${{ !inputs.enforce-module-api-check }}
 
   publish:
     runs-on: ubuntu-latest
